@@ -1,0 +1,62 @@
+# Slusatelj Configuration
+# ========================
+# Konfiguracija za lokalnu aplikaciju za pretvaranje govora u tekst
+
+audio:
+  # Audio device index (null = default mikrofon)
+  device: null
+  # Sample rate u Hz (Whisper ocekuje 16kHz)
+  sample_rate: 16000
+  # Broj kanala (1 = mono, preporuceno za STT)
+  channels: 1
+  # Buffer size za audio capture
+  chunk_size: 1024
+
+whisper:
+  # Model za transkripciju: tiny, base, small, medium, large-v3
+  # large-v3 ima najbolju preciznost za hrvatski
+  model: "large-v3"
+  # Jezik za transkripciju: hr, en, ili "auto" za automatsku detekciju
+  language: "hr"
+  # Uredaj za inferens: auto, cpu, cuda
+  # auto = automatski detektira GPU, fallback na CPU
+  device: "auto"
+  # Tip racunanja: int8 (brze, manje precizno), float16 (GPU), float32 (CPU precizno)
+  compute_type: "float16"
+  # Beam size za dekodiranje (vece = sporije ali preciznije)
+  beam_size: 5
+  # Temperature za sampling (0 = deterministic)
+  temperature: 0.0
+
+hotkey:
+  # Nacin rada: push_to_talk ili toggle
+  mode: "push_to_talk"
+  # Kombinacija tipki za aktivaciju
+  # Format: modifier+modifier+key (npr. ctrl+shift+r)
+  key: "ctrl+shift+r"
+  # Alternativna tipka za toggle nacin (opciono)
+  toggle_key: "ctrl+shift+t"
+
+clipboard:
+  # Automatski kopiraj tekst u clipboard nakon transkripcije
+  auto_copy: true
+  # Dodaj novi tekst na postojeci (true) ili zamijeni (false)
+  append: false
+  # Separator za append mode
+  separator: "\n"
+
+ui:
+  # Prikazi ikonu u system tray-u
+  show_tray: true
+  # Prikazi notifikacije
+  notifications: true
+  # Pokreni aplikaciju minimiziranu u tray
+  start_minimized: false
+
+logging:
+  # Razina logiranja: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: "INFO"
+  # Datoteka za logove (null = samo konzola)
+  file: null
+  # Format logova
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
